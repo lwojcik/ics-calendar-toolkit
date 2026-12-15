@@ -1,16 +1,8 @@
-queue_rules:
-  - name: default
-    merge_method: squash
-    merge_conditions:
-      - check-success=continuous-integration/appveyor/branch
-      - check-success=continuous-integration/appveyor/pr
-
 pull_request_rules:
   - name: Automatic merge of Dependabot dependency upgrades
     conditions:
       - author=dependabot[bot]
       - -conflict
-      - check-success=continuous-integration/appveyor/branch
       - check-success=continuous-integration/appveyor/pr
     actions:
       merge:
@@ -25,7 +17,6 @@ pull_request_rules:
 
   - name: Automatic merge of owner-made PRs for main when CI passes and owner approves
     conditions:
-      - check-success=continuous-integration/appveyor/branch
       - check-success=continuous-integration/appveyor/pr
       - author=lwojcik
       - base=main
@@ -38,7 +29,6 @@ pull_request_rules:
 
   - name: Automatic merge of PRs for main when CI passes and owner approves
     conditions:
-      - check-success=continuous-integration/appveyor/branch
       - check-success=continuous-integration/appveyor/pr
       - author!=lwojcik
       - author!=dependabot[bot]
